@@ -1,0 +1,39 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: journey-hello
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: journey-hello
+  template:
+    metadata:
+      labels:
+        app: journey-hello
+    spec:
+      containers:
+        - name: api
+          image: journey-hello:local
+          imagePullPolicy: Never
+          ports:
+            - containerPort: 8080
+          resources:
+            requests: {cpu: "50m", memory: "64Mi"}
+            limits: {cpu: "500m", memory: "256Mi"}
+          readinessProbe:
+            httpGet: {path: /health, port: 8080}
+          livenessProbe:
+            httpGet: {path: /health, port: 8080}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: journey-hello
+spec:
+  selector:
+    app: journey-hello
+  ports:
+    - port: 80
+      targetPort: 8080
+  type: ClusterIP

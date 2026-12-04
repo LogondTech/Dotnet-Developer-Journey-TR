@@ -1,0 +1,22 @@
+@base = http://localhost:5050
+@token = REPLACE_LOCALLY
+GET {{base}}/health
+###
+GET {{base}}/products?page=1
+###
+POST {{base}}/products
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{"name":"Kitap","priceInKurus":12000,"stock":10}
+###
+GET {{base}}/products/1
+###
+PUT {{base}}/products/1
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{"name":"Kitap","priceInKurus":13000,"stock":8}
+###
+DELETE {{base}}/products/1
+Authorization: Bearer {{token}}

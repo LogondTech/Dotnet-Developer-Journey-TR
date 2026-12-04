@@ -1,0 +1,12 @@
+<Solution>
+  <Project Path="src/Basics/Basics.csproj" />
+  <Project Path="src/Shop.Domain/Shop.Domain.csproj" />
+  <Project Path="src/Concepts/Concepts.csproj" />
+  <Project Path="src/HelloApi/HelloApi.csproj" />
+  <Project Path="src/Inventory.Api/Inventory.Api.csproj" />
+  <Project Path="src/Orders.Api/Orders.Api.csproj" />
+  <Project Path="src/RabbitLab/RabbitLab.csproj" />
+  <Project Path="src/KafkaLab/KafkaLab.csproj" />
+  <Project Path="src/Shop.Api/Shop.Api.csproj" />
+  <Project Path="tests/Shop.Tests/Shop.Tests.csproj" />
+</Solution>
